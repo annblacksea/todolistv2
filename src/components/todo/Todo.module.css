@@ -1,0 +1,18 @@
+.todo {
+	display: flex;
+	padding: 15px;
+	gap: 30px;
+	border-bottom: 2px solid brown;
+}
+
+.checkbox {
+	width: 20px;
+	height: 20px;
+}
+
+.title {
+}
+
+.button {
+	margin-left: auto;
+}

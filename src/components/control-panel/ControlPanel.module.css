@@ -1,0 +1,18 @@
+.controlPanel {
+	display: flex;
+	align-items: center;
+	gap: 30px;
+	padding: 10px;
+	background-color: brown;
+}
+
+.search {
+	width: 30%;
+	padding: 5px 10px;
+}
+
+.sortingButton {
+	width: 25px;
+	height: 25px;
+	accent-color: #edeeee;
+}
