@@ -13,6 +13,8 @@ import { NEW_TODO_ID } from './constants/new-todo-id';
 
 function App() {
 	const [todos, setTodos] = useState([]);
+	const [searchPhrase, setSearchPhrase] = useState('');
+	const [isAlphabetSorting, setIsAlphabetSorting] = useState(false);
 
 	const onTodoAdd = () => {
 		setTodos(addTodoInTodos(todos));
@@ -58,12 +60,18 @@ function App() {
 	};
 
 	useEffect(() => {
-		readTodos().then((loadedTodos) => setTodos(loadedTodos.reverse()));
-	}, []);
+		readTodos(searchPhrase, isAlphabetSorting).then((loadedTodos) =>
+			setTodos(loadedTodos),
+		);
+	}, [searchPhrase, isAlphabetSorting]);
 
 	return (
 		<div className={styles.app}>
-			<ControlPanel onTodoAdd={onTodoAdd} />
+			<ControlPanel
+				onTodoAdd={onTodoAdd}
+				onSearch={setSearchPhrase}
+				onSorting={setIsAlphabetSorting}
+			/>
 			<ul className={styles.todo}>
 				{todos.map(({ id, title, completed, isEditing = false }) => (
 					<li key={id}>

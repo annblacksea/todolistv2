@@ -1,34 +1,12 @@
-import { useState } from 'react';
 import { Button } from '../button/Button';
+import { Search, Sorting } from './components';
 import styles from './ControlPanel.module.css';
 
-export function ControlPanel({ onTodoAdd }) {
-	const [searchPhrase, setSearchPhrase] = useState('');
-	const [isSortingEnabled, setIsSortingEnabled] = useState(false);
-
-	const onSearchPhraseChange = ({ target }) => {
-		setSearchPhrase(target.value);
-	};
-
-	const onSortingChange = ({ target }) => {
-		setIsSortingEnabled(target.chacked);
-	};
-
+export function ControlPanel({ onTodoAdd, onSearch, onSorting }) {
 	return (
 		<div className={styles.controlPanel}>
-			<input
-				className={styles.search}
-				type="text"
-				value={searchPhrase}
-				placeholder="Search..."
-				onChange={onSearchPhraseChange}
-			/>
-			<input
-				className={styles.sortingButton}
-				type="checkbox"
-				checked={isSortingEnabled}
-				onChange={onSortingChange}
-			/>
+			<Search onSearch={onSearch} />
+			<Sorting onSorting={onSorting} />
 			<Button onClick={onTodoAdd}>✚</Button>
 		</div>
 	);

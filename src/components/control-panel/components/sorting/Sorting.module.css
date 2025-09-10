@@ -1,0 +1,14 @@
+.checkbox {
+	position: relative;
+	width: 25px;
+	height: 25px;
+	accent-color: #edeeee;
+}
+
+.checkbox::before {
+	content: 'A ↓';
+	position: absolute;
+	left: -100%;
+	top: 4px;
+	color: #edeeee;
+}
